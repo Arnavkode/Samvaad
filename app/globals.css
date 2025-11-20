@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --emerald: #10b981;
+  --emerald-dark: #059669;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Courier New', Courier, monospace;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .grid-bg {
+    background-image: linear-gradient(to right, #10b98120 1px, transparent 1px), 
+                      linear-gradient(to bottom, #10b98120 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Toast Animation */
+  @keyframes slide-in-from-right {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-in {
+    animation: slide-in-from-right 0.3s ease-out forwards;
+  }
+
+  .slide-in-from-right {
+    animation-name: slide-in-from-right;
+  }
+}
+
